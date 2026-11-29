@@ -4,8 +4,6 @@ A Figma plugin that turns selected frames, components, and instances into a sing
 
 You use it when you want a flat picture of a design without rebuilding it by hand. Flatly takes the selection, makes a PNG, and puts that image back on the layer. You can keep the original layers, set them aside, or remove them.
 
-![Flatly](assets/Flatly.png)
-
 ## Features
 
 - Flatten frames, main components, and instances in one step
