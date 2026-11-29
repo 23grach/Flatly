@@ -1,82 +1,44 @@
 # Flatly
 
-Flatly turns selected Figma frames, main components, and instances into PNG-backed layers. It calculates the export resolution for each layer, then applies the result according to your source-layer setting.
+A Figma plugin that turns selected frames, components, and instances into a single image layer.
 
-## Install for development
+You use it when you want a flat picture of a design without rebuilding it by hand. Flatly takes the selection, makes a PNG, and puts that image back on the layer. You can keep the original layers, set them aside, or remove them.
 
-1. Install dependencies:
+![Flatly](assets/Flatly.png)
 
-   ```sh
-   npm install
-   ```
+## Features
 
-2. Build the plugin:
+- Flatten frames, main components, and instances in one step
+- Choose whether to keep, copy, or remove the original layers
+- Pick an export scale that fits a size limit, including for rotated or mirrored layers
+- Leave a failed layer alone and still finish the rest of the selection
 
-   ```sh
-   npm run build
-   ```
+## Install
 
-3. In Figma, open `Plugins > Development > Import plugin from manifest...`.
-4. Select this project's `manifest.json`.
+[Open Flatly in the Figma Community](https://www.figma.com/community/plugin/1646194405555154995/flatly)
 
-## Flatten a selection
+## How to use
 
-1. Select one or more independent frames, main components, or instances.
-2. Run `Plugins > Development > Flatly > Flatten`.
-3. Flatly exports each selected layer as a PNG and applies it as one image fill.
+1. In Figma, select one or more frames, main components, or instances.
+2. Run Flatly and choose Flatten.
+3. Open Settings first if you want to keep, copy, or remove the original layers.
 
-For frames and main components, Flatly replaces the selected layer's contents with the image. For instances, the default mode keeps the linked instance and creates a detached flattened frame beside it.
+## How it works
 
-## Source layer settings
+Flatly takes a picture of each selected layer and puts that picture back as one image fill. Frames and main components are flattened in place. Instances stay linked by default, and a flattened copy is placed beside them.
 
-Open `Plugins > Development > Flatly > Settings`, then choose an option under `Original layers`. Settings can be opened without a selection and are saved locally between runs.
+## Tech stack
 
-| Option | Frames and main components | Instances |
-| --- | --- | --- |
-| `Keep original layers inside the result` (default) | Keep child layers in a hidden `Flatly source layers` group inside the flattened layer. | Keep the linked instance and create a detached flattened frame beside it. |
-| `Keep original layers beside the result` | Copy the original layer beside the result, then flatten the selected layer in place. | Copy the linked instance beside the result, then detach and flatten the selected instance in place. |
-| `Remove original layers` | Remove child layers and flatten the selected layer in place. | Detach the instance, remove its child layers, and flatten it in place. |
-
-Copies kept beside the result use the original name followed by ` — original` and are placed 24px away.
-
-## Automatic resolution
-
-Flatly calculates the largest export scale that keeps the longest transformed dimension at or below 4096px. Smaller layers can be upscaled automatically, up to 24x. A 4-million-pixel budget can lower the scale for larger layers. The other dimension keeps its aspect ratio.
-
-There is no resolution picker or saved scale setting. Flatly also bakes the source transform into the image, so rotated and mirrored layers keep their visual appearance in the flattened result.
-
-## Supported selections
-
-Flatly supports regular frames, main components, and instances. It does not flatten groups, component sets, sections, or other layer types.
-
-Select independent layers only. Flatly rejects a selection that contains both a parent and one of its nested supported layers, and it leaves the document unchanged when the selection is invalid.
-
-If one layer cannot be exported or flattened, Flatly reports the failure and keeps that layer unchanged. Other valid layers in the same selection can still finish.
+- TypeScript — plugin source, compiled with `tsc`
+- Figma Plugin API — runs inside Figma, with no network access
 
 ## Development
 
-Build the TypeScript entry point referenced by `manifest.json`:
-
-```sh
+```bash
+npm install
 npm run build
-```
-
-Run lint checks:
-
-```sh
+npm test
 npm run lint
 ```
 
-Run tests:
-
-```sh
-npm test
-```
-
-Run the complete release check:
-
-```sh
-npm run verify
-```
-
-Flatly runs only in Figma Design and requests no network access.
+`npm run verify` runs lint, tests, and a release check. To try a local build in Figma, open Plugins > Development > Import plugin from manifest... and select this project's `manifest.json`.
