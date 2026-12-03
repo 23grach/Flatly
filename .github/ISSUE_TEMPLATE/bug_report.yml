@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a problem flattening layers in Figma
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Plain description of the bug and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you selected, which command you ran, and the settings you used.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: layer-type
+    attributes:
+      label: Selected layer type
+      options:
+        - Frame
+        - Main component
+        - Instance
+        - Mixed selection
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: settings
+    attributes:
+      label: Original layers setting
+      options:
+        - Keep original layers inside the result
+        - Keep original layers beside the result
+        - Remove original layers
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Figma version, plugin version, and any message Flatly showed.
+    validations:
+      required: false
