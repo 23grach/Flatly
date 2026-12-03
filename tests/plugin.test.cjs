@@ -1,11 +1,19 @@
 const assert = require('node:assert/strict')
-const fs = require('node:fs')
 const path = require('node:path')
 const test = require('node:test')
 const vm = require('node:vm')
+const esbuild = require('esbuild')
 
 const projectRoot = path.resolve(__dirname, '..')
-const compiledCodePath = path.join(projectRoot, 'code.js')
+const pluginBundle = esbuild.buildSync({
+  absWorkingDir: projectRoot,
+  bundle: true,
+  entryPoints: ['tests/entry.ts'],
+  format: 'iife',
+  globalName: '__flatlyTest',
+  target: 'es2019',
+  write: false,
+}).outputFiles[0].text
 
 function toPlain(value) {
   return JSON.parse(JSON.stringify(value))
@@ -264,19 +272,7 @@ function createMockRuntime(options = {}) {
     setTimeout,
     clearTimeout,
   })
-  const compiledCode = fs.readFileSync(compiledCodePath, 'utf8')
-  const exposedCode = `
-globalThis.__flatlyTest = {
-  getBatchMessage,
-  getMaximumFlattenScale,
-  getNativeSettingsChoice,
-  getNativeSettingsSuggestions,
-  getSelectionError,
-  getTransformedBounds,
-  normalizeSettings,
-};`
-
-  new vm.Script(`${compiledCode}\n${exposedCode}`, { filename: 'code.js' }).runInContext(context)
+  new vm.Script(pluginBundle, { filename: 'code.js' }).runInContext(context)
 
   return {
     figma,

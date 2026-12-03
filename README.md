@@ -27,7 +27,7 @@ Flatly takes a picture of each selected layer and puts that picture back as one 
 
 ## Tech stack
 
-- TypeScript — plugin source, compiled with `tsc`.
+- TypeScript — plugin source, typechecked with `tsc` and bundled with esbuild.
 - Figma Plugin API — runs inside Figma, with no network access.
 
 ## Development
