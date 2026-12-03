@@ -5,6 +5,8 @@
     "forceConsistentCasingInFileNames": true,
     "noEmitOnError": true,
     "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "strict": true,
     "typeRoots": [
       "./node_modules/@types",
